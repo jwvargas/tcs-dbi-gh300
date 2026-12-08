@@ -93,6 +93,22 @@
     .ed-btn-volt { background: var(--volt); color: #0A0B0D; border-color: var(--volt); }
     .ed-btn-volt:hover { background: var(--ink); color: var(--volt); border-color: var(--ink); }
     [data-theme="dark"] .ed-btn-volt:hover { background: #FFFFFF; color: #0A0B0D; }
+    .ed-btn-demo { background: var(--tcs-blue); color: #FFFFFF; border-color: var(--tcs-blue); }
+    .ed-btn-demo:hover { background: var(--tcs-navy); color: #FFFFFF; border-color: var(--tcs-navy); }
+    [data-theme="dark"] .ed-btn-demo:hover { background: #FFFFFF; color: #0A0B0D; border-color: #FFFFFF; }
+
+    .demo-note {
+      margin-top: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);
+    }
+    .demo-note code {
+      padding: 1px 6px; background: var(--paper-alt); border: 1px solid var(--hairline);
+      color: var(--ink-soft); font-size: 10.5px;
+    }
+    .demo-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--tcs-green);
+      flex: 0 0 auto; box-shadow: 0 0 0 3px rgba(84, 185, 72, 0.22);
+    }
 
     /* Hero Editorial */
     .hero {
@@ -150,7 +166,7 @@
       max-width: 1280px; margin: 0 auto;
       padding: 0 clamp(18px, 4vw, 56px);
       border-bottom: 1px solid var(--hairline);
-      display: grid; grid-template-columns: repeat(5, 1fr);
+      display: grid; grid-template-columns: repeat(6, 1fr);
       gap: 1px; background: var(--hairline);
     }
     .tab-btn {
@@ -341,6 +357,63 @@
       padding: 6px 12px; background: var(--ink); color: var(--volt);
     }
 
+    /* Módulo Live Demo */
+    .demo-launch {
+      position: relative; overflow: hidden;
+      background: linear-gradient(115deg, rgba(10, 11, 16, 0.94) 0%, rgba(0, 47, 108, 0.86) 100%),
+                  url('assets/bg-wave-dark.jpg') center/cover no-repeat;
+      color: #F2F1EC; border: 1px solid rgba(255,255,255,0.14);
+      padding: clamp(24px, 3.6vw, 40px);
+      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 28px; align-items: center;
+      margin-bottom: 24px;
+    }
+    .demo-launch h3 {
+      font-family: var(--font-cond); font-size: clamp(30px, 3.8vw, 48px);
+      font-weight: 800; text-transform: uppercase; line-height: 0.98;
+    }
+    .demo-launch h3 em {
+      font-family: var(--font-serif); font-style: italic; font-weight: 400;
+      text-transform: none; color: var(--volt);
+    }
+    .demo-launch p { font-size: 14.5px; color: rgba(242,241,236,0.84); margin-top: 10px; max-width: 560px; }
+    .demo-launch .demo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .demo-launch .demo-note { color: rgba(242,241,236,0.72); margin-top: 12px; }
+    .demo-launch .demo-note code {
+      background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); color: var(--volt);
+    }
+    .demo-specs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.16);
+    }
+    .demo-spec {
+      background: rgba(13, 15, 20, 0.82); padding: 16px;
+      backdrop-filter: blur(8px);
+    }
+    .demo-spec strong {
+      display: block; font-family: var(--font-mono); font-size: 13px;
+      color: var(--volt); margin-bottom: 4px;
+    }
+    .demo-spec span {
+      font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
+      letter-spacing: 0.06em; color: rgba(242,241,236,0.72);
+    }
+    .demo-steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .demo-step-card {
+      background: var(--surface); border: 1px solid var(--hairline);
+      border-top: 3px solid var(--tcs-blue); padding: 22px;
+    }
+    .demo-step-card .step-kicker {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--tcs-blue);
+      margin-bottom: 8px;
+    }
+    [data-theme="dark"] .demo-step-card .step-kicker { color: var(--volt); }
+    .demo-step-card h4 {
+      font-family: var(--font-cond); font-size: 24px; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .demo-step-card p { font-size: 13.5px; color: var(--ink-soft); }
+
     /* Footer */
     .footer {
       border-top: 1px solid var(--hairline);
@@ -353,15 +426,16 @@
     .footer-logos img { height: 22px; object-fit: contain; }
 
     @media (max-width: 980px) {
-      .hero-grid, .split-2, .sec-layers-wrap, .sim-box, .team-3 { grid-template-columns: 1fr; }
-      .tabs-bar { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid, .split-2, .sec-layers-wrap, .sim-box, .team-3, .demo-launch, .demo-steps-grid { grid-template-columns: 1fr; }
+      .tabs-bar { grid-template-columns: repeat(3, 1fr); }
       .tower-grid { grid-template-columns: repeat(3, 1fr); }
       .rai-6, .rm-grid, .manuals-grid { grid-template-columns: repeat(2, 1fr); }
       .flow-strip { grid-template-columns: 1fr; }
       .flow-sep { transform: rotate(90deg); }
     }
     @media (max-width: 600px) {
-      .tabs-bar, .rai-6, .rm-grid, .manuals-grid, .sim-stats { grid-template-columns: 1fr; }
+      .tabs-bar { grid-template-columns: repeat(2, 1fr); }
+      .rai-6, .rm-grid, .manuals-grid, .sim-stats, .demo-specs { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -376,6 +450,7 @@
     <div class="nav-actions">
       <button class="ed-btn" id="themeToggle" type="button" aria-label="Cambiar tema">◐ Tema</button>
       <a class="ed-btn" href="assets/DBI_GH300_Propuesta_Ejecutiva.pptx" download>↓ PPTX</a>
+      <a class="ed-btn ed-btn-demo" href="http://localhost:4000" target="_blank" rel="noopener" title="Requiere tener el servidor local DBI iniciado en http://localhost:4000">Abrir Live Demo DBI ↗</a>
       <a class="ed-btn ed-btn-volt" href="slides.html" target="_blank" rel="noopener">Presentar Slides ↗</a>
     </div>
   </header>
@@ -390,9 +465,14 @@
         </p>
         <div class="hero-cta">
           <a class="ed-btn ed-btn-volt" href="slides.html" target="_blank" rel="noopener">Abrir Presentación 16:9 ↗</a>
+          <a class="ed-btn ed-btn-demo" href="http://localhost:4000" target="_blank" rel="noopener">Abrir Live Demo DBI ↗</a>
           <button class="ed-btn" type="button" onclick="openModule('mod-arch')">Ver Arquitectura &amp; Seguridad</button>
           <button class="ed-btn" type="button" onclick="openModule('mod-road')">Simular Ahorro 576×</button>
         </div>
+        <p class="demo-note">
+          <span class="demo-dot" aria-hidden="true"></span>
+          <span>Live Demo DBI (<code>http://localhost:4000</code>) abre en pestaña nueva · Requiere tener el servidor local DBI iniciado.</span>
+        </p>
       </div>
       <div class="hero-metrics">
         <div class="metric-cell dark">
@@ -428,12 +508,16 @@
       <span class="tab-num">03 · INGENIERÍA</span>
       <span class="tab-title">Arquitectura &amp; Seguridad</span>
     </button>
+    <button class="tab-btn" data-target="mod-demo" type="button">
+      <span class="tab-num">04 · EN VIVO</span>
+      <span class="tab-title">Live Demo</span>
+    </button>
     <button class="tab-btn" data-target="mod-road" type="button">
-      <span class="tab-num">04 · ESCALA</span>
+      <span class="tab-num">05 · ESCALA</span>
       <span class="tab-title">Roadmap &amp; Impacto</span>
     </button>
     <button class="tab-btn" data-target="mod-team" type="button">
-      <span class="tab-num">05 · EQUIPO</span>
+      <span class="tab-num">06 · EQUIPO</span>
       <span class="tab-title">Meet the Team</span>
     </button>
   </nav>
@@ -444,7 +528,7 @@
       <div class="sec-head">
         <div>
           <h2 class="sec-h2">Presentación Ejecutiva Interactiva</h2>
-          <p class="sec-sub">Las 7 diapositivas de <code>DBI_GH300_Propuesta_Ejecutiva.pptx</code> en formato web 16:9. Usa las flechas <code>←</code> / <code>→</code> o presiona <code>F</code> para pantalla completa.</p>
+          <p class="sec-sub">Las 7 diapositivas originales HD de <code>DBI_GH300_Propuesta_Ejecutiva.pptx</code> en formato web 16:9. Usa <code>←</code> / <code>→</code>, <code>T</code> para miniaturas o <code>F</code> para pantalla completa.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="ed-btn" href="assets/DBI_GH300_Propuesta_Ejecutiva.pptx" download>Descargar .PPTX ↓</a>
@@ -453,8 +537,8 @@
       </div>
       <div class="slides-shell">
         <div class="slides-topbar">
-          <span>DBI_GH300_Propuesta_Ejecutiva · 07 DIAPOSITIVAS</span>
-          <span>NAVEGACIÓN: ← → · ESPACIO · TECLAS 1–7 · F (FULLSCREEN)</span>
+          <span>DBI_GH300_Propuesta_Ejecutiva · 07 DIAPOSITIVAS HD ORIGINALES</span>
+          <span>NAVEGACIÓN: ← → · ESPACIO · TECLAS 1–7 · T (MINIATURAS) · F (FULLSCREEN)</span>
         </div>
         <iframe class="slides-frame" src="slides.html" title="Presentación Ejecutiva DBI Proyecto GH-300" allowfullscreen></iframe>
       </div>
@@ -568,7 +652,75 @@
       </div>
     </section>
 
-    <!-- MÓDULO 4: ROADMAP & SIMULADOR -->
+    <!-- MÓDULO 4: LIVE DEMO -->
+    <section id="mod-demo" class="module-panel">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-h2">Live Demo — DBI en Acción</h2>
+          <p class="sec-sub">Demostración en vivo del flujo completo de prefacturación automatizada Delivery Billing Intelligence sobre el servidor local corporativo.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="ed-btn ed-btn-demo" href="http://localhost:4000" target="_blank" rel="noopener">Abrir Live Demo DBI ↗</a>
+        </div>
+      </div>
+
+      <div class="demo-launch">
+        <div>
+          <div class="kicker-sm" style="color:var(--volt);">END-TO-END WORKFLOW · ENTORNO LOCAL CORPORATIVO</div>
+          <h3>Ejecutar Plataforma <em>DBI en Vivo</em></h3>
+          <p>
+            Accede directamente a la aplicación operativa de <strong>Delivery Billing Intelligence</strong> para cargar las fuentes de cierre, ejecutar el motor determinista <strong>R01–R08</strong> y descargar el paquete ejecutivo completo en un clic.
+          </p>
+          <div class="demo-actions">
+            <a class="ed-btn ed-btn-volt" href="http://localhost:4000" target="_blank" rel="noopener">Abrir Live Demo DBI ↗</a>
+            <button class="ed-btn" type="button" style="background:rgba(255,255,255,0.08);color:#F2F1EC;border-color:rgba(255,255,255,0.24);" onclick="openModule('mod-arch')">Revisar Arquitectura IIS</button>
+          </div>
+          <p class="demo-note">
+            <span class="demo-dot" aria-hidden="true"></span>
+            <span>Abre <code>http://localhost:4000</code> en pestaña nueva · Requiere tener el servidor local DBI iniciado.</span>
+          </p>
+        </div>
+        <div class="demo-specs">
+          <div class="demo-spec">
+            <strong>localhost:4000</strong>
+            <span>Endpoint Local DBI</span>
+          </div>
+          <div class="demo-spec">
+            <strong>Node.js 22 · SQLite</strong>
+            <span>Motor R01–R08 Determinista</span>
+          </div>
+          <div class="demo-spec">
+            <strong>100% Local</strong>
+            <span>0 Datos a Nubes / APIs Externas</span>
+          </div>
+          <div class="demo-spec">
+            <strong>~5 Minutos</strong>
+            <span>Cierre Mensual (576× más rápido)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kicker-sm">Recorrido de la Demostración en Vivo</div>
+      <div class="demo-steps-grid">
+        <article class="demo-step-card">
+          <div class="step-kicker">PASO 01 · INGESTA FLEXIBLE</div>
+          <h4>1 a 4 Archivos Fuente</h4>
+          <p>Carga controlada con validación binaria (magic bytes): Tablero de Asignaciones (CC), Extracto ServiceNow (CHG/RITM), OT Interno Delivery y Batch 10h (Henry Espín).</p>
+        </article>
+        <article class="demo-step-card">
+          <div class="step-kicker">PASO 02 · CONCILIACIÓN</div>
+          <h4>Motor Determinista R01–R08</h4>
+          <p>Cruce automático por CC, clasificación exacta turno regular (14:00–22:00) vs OT (&ge;22:00 / fines de semana), control del Pool mensual y detección de excepciones.</p>
+        </article>
+        <article class="demo-step-card">
+          <div class="step-kicker">PASO 03 · CIERRE 1 CLIC</div>
+          <h4>Paquete Ejecutivo Completo</h4>
+          <p>Generación instantánea de Excel Consolidado (3 PivotTables), OVER TIME DELIVERY (fórmulas vivas + WON), PPT oficial TCS, PDF Ejecutivo y paquete ZIP auditado.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MÓDULO 5: ROADMAP & SIMULADOR -->
     <section id="mod-road" class="module-panel">
       <div class="sec-head">
         <div>
@@ -623,7 +775,7 @@
       </div>
     </section>
 
-    <!-- MÓDULO 5: MEET THE TEAM -->
+    <!-- MÓDULO 6: MEET THE TEAM -->
     <section id="mod-team" class="module-panel">
       <div class="sec-head">
         <div>
