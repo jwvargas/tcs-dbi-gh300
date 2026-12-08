@@ -85,6 +85,32 @@
       font-family: var(--font-mono); font-size: 18px; font-weight: 700;
     }
 
+    /* Overlay clicable completo para Slide 5 (Live Demo) */
+    .demo-slide-link {
+      position: absolute; inset: 0; z-index: 25;
+      display: none; align-items: flex-end; justify-content: center;
+      padding-bottom: 5.5%; text-decoration: none; cursor: pointer;
+    }
+    .demo-slide-link.active { display: flex; }
+    .demo-slide-badge {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 16px;
+      background: rgba(10, 12, 18, 0.80); backdrop-filter: blur(10px);
+      border: 1px solid rgba(210, 255, 0, 0.48);
+      color: var(--ink); font-family: var(--font-mono);
+      font-size: clamp(10px, 1.15vw, 13px); font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: all 0.22s var(--ease);
+    }
+    .demo-badge-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #54B948;
+      box-shadow: 0 0 0 3px rgba(84, 185, 72, 0.28); flex: 0 0 auto;
+    }
+    .demo-slide-link:hover .demo-slide-badge {
+      background: var(--volt); color: #08090C; border-color: var(--volt);
+      transform: translateY(-2px);
+    }
+
     /* Tira de miniaturas (toggle con T o botón) */
     .thumbs-drawer {
       position: fixed; left: 0; right: 0; bottom: 58px; z-index: 80;
@@ -154,6 +180,12 @@
     <div class="slide-frame" id="slideFrame">
       <div class="click-zone click-prev" id="zonePrev" title="Anterior (←)"><span class="zone-pill">←</span></div>
       <div class="click-zone click-next" id="zoneNext" title="Siguiente (→)"><span class="zone-pill">→</span></div>
+      <a class="demo-slide-link" id="demoSlideLink" href="http://localhost:4000" target="_blank" rel="noopener" aria-label="Abrir Live Demo DBI en http://localhost:4000">
+        <span class="demo-slide-badge">
+          <span class="demo-badge-dot" aria-hidden="true"></span>
+          Clic en cualquier parte para abrir Live Demo DBI ↗ (localhost:4000)
+        </span>
+      </a>
     </div>
   </main>
 
@@ -181,7 +213,7 @@
       { src: 'assets/slides/slide-2.jpg', title: 'Meet the Team — Daniela · Jonathan · Melany' },
       { src: 'assets/slides/slide-3.jpg', title: 'DBI: Del cierre manual al proceso inteligente' },
       { src: 'assets/slides/slide-4.jpg', title: 'Arquitectura General del Sistema & Seguridad' },
-      { src: 'assets/slides/slide-5.jpg', title: 'Live Demo — DBI en acción' },
+      { src: 'assets/slides/slide-5.jpg', title: 'Live Demo — DBI en acción', href: 'http://localhost:4000' },
       { src: 'assets/slides/slide-6.jpg', title: 'Aspectos relevantes, Roadmap & Beneficios' },
       { src: 'assets/slides/slide-7.jpg', title: 'Muchas gracias por su atención' },
     ];
@@ -192,6 +224,7 @@
     const progressBar = document.getElementById('progressBar');
     const counter = document.getElementById('counter');
     const slideLabel = document.getElementById('slideLabel');
+    const demoSlideLink = document.getElementById('demoSlideLink');
     let current = 0;
 
     const imgEls = [];
@@ -233,6 +266,13 @@
       progressBar.style.width = (((current + 1) / SLIDES.length) * 100) + '%';
       counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0');
       slideLabel.textContent = SLIDES[current].title;
+      const targetHref = SLIDES[current].href;
+      if (targetHref) {
+        demoSlideLink.href = targetHref;
+        demoSlideLink.classList.add('active');
+      } else {
+        demoSlideLink.classList.remove('active');
+      }
     }
 
     const thumbsBtn = document.getElementById('thumbsBtn');
